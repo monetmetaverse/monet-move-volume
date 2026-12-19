@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가구와 상자의 가로·세로·높이를 입력해 이삿짐의 대략적인 부피를 계산하고 준비 목록을 정리하세요.">
+<title>모넷 이삿짐 부피 계산기 | 생활서비스 도구</title>
+<style>
+:root{color-scheme:light;--ink:#16372f;--muted:#49665e;--green:#087b65;--line:#cce1d8;--pale:#e8f6ef;--paper:#f7faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}a:hover{text-decoration:none;color:var(--green)}button,input,select{font:inherit}button,a,input,select{outline-offset:3px}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}.mark{display:grid;place-items:center;background:var(--green);color:white;border-radius:12px;width:42px;height:42px;font-size:27px;font-weight:850}.nav{display:flex;gap:14px;font-size:14px;font-weight:650}.hero{background:linear-gradient(115deg,#d7f2e4,#f3f9e8);padding:clamp(28px,5vw,60px) 0;border-bottom:1px solid var(--line)}.eyebrow{font-size:13px;color:var(--green);font-weight:750;letter-spacing:.05em}h1{font-size:clamp(27px,4.6vw,48px);line-height:1.18;letter-spacing:-.055em;margin:8px 0 14px}h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.045em;margin:0 0 10px}p{margin:0 0 12px}.intro{max-width:760px;color:var(--muted);font-size:clamp(16px,2vw,19px);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:20px;align-items:start;margin:24px auto}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,28px);box-shadow:0 6px 22px #173c2d0a;min-width:0}.sub{color:var(--muted);font-size:14px}.row{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr)) 36px;gap:7px;align-items:center;margin:8px 0}.labels{font-size:12px;font-weight:700;color:var(--muted)}input,select{width:100%;min-width:0;border:1px solid #b7d1c5;border-radius:9px;background:white;color:var(--ink);padding:9px 7px}input:focus,select:focus{border-color:var(--green)}.remove{border:0;border-radius:9px;background:#edf4ef;color:var(--muted);height:39px;font-size:20px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:1px solid var(--green);border-radius:11px;padding:10px 15px;font-weight:700;color:var(--green);background:white}.primary{background:var(--green);color:white}.result{background:#123e33;color:white;border-radius:20px;padding:24px}.result .sub{color:#c6e5d6}.number{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.25}.unit{font-size:17px;font-weight:600}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.field input{width:80px;background:#225849;color:white;border-color:#689181}.divider{height:1px;background:#477265;margin:16px 0}.notes{margin:0 auto 28px}.notes ul{margin:8px 0 0;padding-left:22px}.resources{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pill{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--pale);font-weight:650}footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0}.mobile-label{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:14px}.nav{gap:9px;font-size:13px}.row{grid-template-columns:repeat(4,minmax(0,1fr)) 36px;gap:6px;border-top:1px solid var(--line);padding-top:10px}.row .item{grid-column:1/-1}.labels{display:none}.mobile-label{display:block;font-size:11px;color:var(--muted)}.remove{align-self:end}.bar{flex-wrap:wrap}.card{border-radius:16px}}
+@media(max-width:380px){.wrap{width:calc(100% - 20px)}.card{padding:12px}.nav{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#top"><span class="mark">M</span>모넷 생활서비스</a><nav class="nav" aria-label="페이지 메뉴"><a href="#calculator">부피 계산</a><a href="#guide">준비 안내</a></nav></div></header>
+<section class="hero" id="top"><div class="wrap"><div class="eyebrow">생활 준비 도구</div><h1>이삿짐 부피 계산기</h1><p class="intro">가구와 상자의 크기를 센티미터로 입력하면 전체 부피를 바로 계산합니다. 이사 상담 전에 짐 목록을 정리하고, 분해할 가구와 따로 포장할 물건을 확인할 때 활용하세요.</p></div></section>
+<main class="wrap">
+<div class="layout" id="calculator">
+<section class="card"><h2>짐 목록 입력</h2><p class="sub">예시 치수는 실제 크기로 바꿔 주세요. 빈칸이나 음수는 0으로 계산합니다.</p>
+<div class="row labels" aria-hidden="true"><span>품목</span><span>가로 cm</span><span>깊이 cm</span><span>높이 cm</span><span>수량</span><span></span></div>
+<div id="items"></div><div class="actions"><button class="btn primary" id="add" type="button">+ 품목 추가</button><button class="btn" id="example" type="button">예시 불러오기</button></div>
+</section>
+<aside class="result" aria-live="polite"><h2>계산 결과</h2><p class="sub">입력한 품목의 직육면체 부피 합계</p><div class="number"><span id="total">0</span> <span class="unit">m³</span></div><div class="divider"></div>
+<label class="field">포장 여유율 <span><input id="margin" type="number" min="0" max="100" value="15" aria-label="포장 여유율 퍼센트"> %</span></label>
+<p class="sub">여유율을 더한 참고 부피</p><div class="number"><span id="adjusted">0</span> <span class="unit">m³</span></div>
+<div class="divider"></div><p class="sub" id="count">품목 0개</p><p class="sub">차량 적재량이나 운임을 확정하는 수치는 아닙니다. 분해, 완충재, 적재 방식에 따라 달라집니다.</p></aside>
+</div>
+<section class="card notes" id="guide"><h2>이사 전 확인할 사항</h2><ul><li>큰 가구는 분해 전후 크기를 각각 확인하고 실제 운반할 크기로 입력하세요.</li><li>상자는 포장 후 외부 치수를 재고 같은 크기는 수량으로 합산하세요.</li><li>엘리베이터와 계단, 주차 위치, 건물 출입 시간은 별도로 확인하세요.</li></ul>
+<div class="resources"><a class="pill" href="https://xn--t60b12p.kr/services/%EC%9D%B4%EC%82%AC" target="_blank" rel="noopener noreferrer">모넷 이사 서비스 ↗</a><a class="pill" href="https://xn--t60b12p.kr/services/%EC%B2%AD%EC%86%8C" target="_blank" rel="noopener noreferrer">모넷 청소 서비스 ↗</a></div></section>
+</main><footer><div class="wrap">계산은 이 브라우저 안에서만 처리됩니다. 입력값은 서버로 전송되지 않으며 새로고침하면 초기화됩니다.</div></footer>
+<script>
+const list=document.getElementById('items');
+const samples=[['이사 상자',50,40,35,5],['서랍장',90,45,85,1],['책상',120,60,75,1]];
+function number(v,max){return Math.min(max,Math.max(0,Number(v)||0))}
+function update(){
+ let total=0,quantity=0;
+ for(const row of list.children){const f=row.querySelectorAll('input');const q=Math.floor(number(f[4].value,10000));quantity+=q;total+=number(f[1].value,10000)*number(f[2].value,10000)*number(f[3].value,10000)*q/1000000;}
+ const margin=number(document.getElementById('margin').value,100);
+ document.getElementById('total').textContent=total.toLocaleString('ko-KR',{maximumFractionDigits:2});
+ document.getElementById('adjusted').textContent=(total*(1+margin/100)).toLocaleString('ko-KR',{maximumFractionDigits:2});
+ document.getElementById('count').textContent='총 '+quantity.toLocaleString('ko-KR')+'개';
+}
+function add(values=['',0,0,0,1]){
+ const row=document.createElement('div');row.className='row';
+ ['품목명','가로','깊이','높이','수량'].forEach((label,i)=>{
+  const box=document.createElement('label');if(i===0)box.className='item';
+  const caption=document.createElement('span');caption.className='mobile-label';caption.textContent=label;box.append(caption);
+  const input=document.createElement('input');input.type=i===0?'text':'number';input.setAttribute('aria-label',label);input.value=values[i];if(i>0){input.min='0';input.max=i===4?'10000':'10000';input.step=i===4?'1':'any';}input.addEventListener('input',update);box.append(input);row.append(box);
+ });
+ const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','품목 삭제');remove.onclick=()=>{row.remove();update()};row.append(remove);list.append(row);update();
+}
+document.getElementById('add').onclick=()=>add();
+document.getElementById('example').onclick=()=>{if(list.children.length&&!confirm('현재 입력한 짐 목록을 예시로 바꿀까요?'))return;list.replaceChildren();samples.forEach(add);update()};
+document.getElementById('margin').addEventListener('input',update);samples.forEach(add);
+</script>
+</body>
+</html>
